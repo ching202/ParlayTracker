@@ -131,3 +131,65 @@ The two required peer PR reviews and their screenshots/recordings are still outs
 Checked against the original **Discord Parlay Leaderboard Bot** conversation and the starter repository. The chat includes design previews around 6:33-6:39 p.m., Discord/GitHub setup afterward, the startup filename fix around 7:59 p.m., environment setup around 8:08-8:16 p.m., the first locked ticket and self-tailing check around 8:25 p.m., and OCR work beginning around 8:28 p.m. Eastern. The source upload commit is dated approximately 7:15 p.m.
 
 The original chat reports the live connection, draft creation, public lock, and blocked self-tail. Those historical checks were not rerun while writing this update. The original advanced interface previews used demonstration data; they are not proof that the corresponding Discord features were implemented. The four task estimates total 3 hours. This update changes documentation only, so no application test suite was run.
+
+---
+
+## AD371 - Week 04
+
+**Project:** ParlayTracker (approved for AD371 by the professor)
+
+**Total hours:** 3 hours
+
+**Reporting scope:** The next three-hour development block after Week 03, based on the next part of the original conversation. Task times are retrospective estimates, not a timer log; exact start and end times for this block were not independently verified. This record was added on October 22, 2026.
+
+### Task breakdown (approximate)
+
+- Troubleshooting screenshot uploads and Discord permissions: 0.75 hour
+- Installing the larger bot update and fixing its startup error: 0.75 hour
+- Working on the blue and red ticket graphics: 1 hour
+- Testing the ticket layout in Discord and reviewing fixes: 0.5 hour
+
+### Progress summary
+
+I continued working on the screenshot upload problem from Week 03. The bot was connected but was not receiving the messages. After adding View Channel permission, the message logs appeared and the screenshot upload showed Lock In, Edit Picks, and Cancel buttons.
+
+I installed the larger Blue & Red update on Kerit Cloud. A command parameter caused a startup error because its default value was an integer instead of a float. Changing 10 to 10.0 fixed that error, and the bot connected again.
+
+I also worked on replacing the plain ticket embeds with navy, blue, and red image cards using Pillow. I tested the first visual update in Discord and noticed text getting cut off at the bottom. That led to more layout work to make the picks and ticket details easier to read. The chat includes revised files, but not every revised behavior was confirmed in a live test during this reporting segment.
+
+### Assigned issue update
+
+- Issue: [#5 - AD371 Week 04: document screenshot fixes and ticket visuals](https://github.com/ching202/ParlayTracker/issues/5)
+- Progress: Recorded the screenshot permission fix, the larger update's startup fix, and the first ticket graphics and layout feedback.
+- Key learnings: A bot can be connected but still lack permission to see messages. Command defaults need to match their declared types. Designs need to be tested inside Discord to catch clipping and spacing problems.
+- Additional information: This issue was created afterward to document the original work. Automatic live grading was still unfinished, and not every feature included in the larger update had been verified.
+
+### Branch and pull request update
+
+- Original starter branch: [main](https://github.com/ching202/ParlayTracker/tree/main)
+- Documentation branch: [docs/ad371-week-04](https://github.com/ching202/ParlayTracker/tree/docs/ad371-week-04)
+- The Week 04 documentation draft PR is linked in issue #5. Its base is the Week 03 documentation branch, preserving both earlier entries and showing only the Week 04 additions.
+- Progress: Added this Week 04 record to the development log.
+- Key learning: Keep GitHub records clear about what was tested, what still needs work, and which code is actually in the repository.
+- Additional information: The issue, branch, and draft PR were created on October 22 for this retrospective. They are not historical PR activity from the original session. Later hosted code has not been verified as synchronized with the GitHub starter.
+
+### Wiki documentation check and update
+
+I updated the repository development log with the screenshot permission fix, startup fix, and ticket design progress. These hosted changes affect the screenshot workflow and appearance, but they are not confirmed features of the starter source currently on GitHub. No separate Wiki page was updated. Setup and user instructions should be updated when the corresponding source is synchronized and tested.
+
+### Pull request reviews
+
+The two required peer PR reviews and their screenshot/recording evidence are still outstanding. Testing my own bot does not count as reviewing two other pull requests. No peer review links, findings, or review learnings are claimed for this block.
+
+### Next steps at the end of this block
+
+- Retest the revised ticket images for clipping and readability in Discord.
+- Verify the remaining upload, lock, and tail interactions with real tests.
+- Keep hosted source changes and documentation synchronized with GitHub.
+- Complete two meaningful peer PR reviews and save the required evidence.
+
+### Source and validation notes
+
+Checked against the next part of the original **Discord Parlay Leaderboard Bot** conversation after the Week 03 screenshot-listener troubleshooting. The user reported adding view permission, then confirmed message diagnostics. The next screenshot was discussed as showing the upload confirmation buttons. Later messages show the larger update's float-default error, successful reconnection, installation of the Pillow visual update, and user feedback that the image text was cut off.
+
+These are historical checks described in the conversation; they were not rerun while writing this update. Generated packages, preview images, and proposed features are not treated as proof that every behavior worked. No exact elapsed-time boundary for these messages is claimed. The four task estimates total 3 hours. This update changes documentation only, so no application test suite was run.
