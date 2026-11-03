@@ -193,3 +193,65 @@ The two required peer PR reviews and their screenshot/recording evidence are sti
 Checked against the next part of the original **Discord Parlay Leaderboard Bot** conversation after the Week 03 screenshot-listener troubleshooting. The user reported adding view permission, then confirmed message diagnostics. The next screenshot was discussed as showing the upload confirmation buttons. Later messages show the larger update's float-default error, successful reconnection, installation of the Pillow visual update, and user feedback that the image text was cut off.
 
 These are historical checks described in the conversation; they were not rerun while writing this update. Generated packages, preview images, and proposed features are not treated as proof that every behavior worked. No exact elapsed-time boundary for these messages is claimed. The four task estimates total 3 hours. This update changes documentation only, so no application test suite was run.
+
+---
+
+## AD371 - Week 05
+
+**Project:** ParlayTracker (approved for AD371 by the professor)
+
+**Total hours:** 3 hours
+
+**Reporting scope:** The next development block after Week 04, reconstructed from preserved excerpts of the original conversation. Task times are retrospective estimates, not a timer log; exact start and end times were not independently verified. This record and its GitHub tracking items were added on November 3, 2026.
+
+### Task breakdown (approximate)
+
+- Working on win percentage and hot/cold streaks for tickets: 0.75 hour
+- Simplifying Lock In and improving ticket titles: 0.75 hour
+- Extending the image-card design to profiles, leaderboards, and groups: 1 hour
+- Reviewing feature limits and the next testing steps: 0.5 hour
+
+### Progress summary
+
+I continued improving the bot after the first ticket graphics from Week 04. I worked on adding win percentage and hot/cold streaks so members could see a user's record alongside a ticket. The prepared update calculates win percentage from graded wins and losses only. Pending tickets do not count against the record, and new users show No graded picks.
+
+I also worked on making Lock In simpler. The prepared update only requires the game's start date and time in Eastern Time, using a format like MM-DD-YYYY 8:15pm. It attempts to identify the sport and sportsbook from the screenshot, keeps Edit Picks available, and uses Unknown sportsbook when it cannot identify the book. Shorter ticket titles were added to avoid long matchup names running off the image.
+
+The next visual package extended image cards to profiles, leaderboards, group views, and other command responses. The original conversation reports replacement files, syntax checks, and sample renders. Those reports do not confirm that every change was deployed and working on Kerit. Automatic player-threshold grading and live green/red leg updates were still unfinished.
+
+### Assigned issue update
+
+- Issue: [#7 - AD371 Week 05: document stats, locking, and visual updates](https://github.com/ching202/ParlayTracker/issues/7)
+- Progress: Recorded the Image + Stats, Time-Only & Visual, and All-Visual update work following the first ticket graphics.
+- Key learnings: Pending tickets should not lower win percentage. Missing screenshot data should not be guessed. Consistent layouts help make different commands easier to use, and generated previews still need live tests.
+- Additional information: This issue was created afterward to document the original work. No automatic grading completion, live deployment success, or real win-rate values are claimed for this block.
+
+### Branch and pull request update
+
+- Original starter branch: [main](https://github.com/ching202/ParlayTracker/tree/main)
+- Documentation branch: [docs/ad371-week-05](https://github.com/ching202/ParlayTracker/tree/docs/ad371-week-05)
+- The Week 05 documentation draft PR is linked in issue #7. Its base is the Week 04 documentation branch, preserving all earlier entries and showing only the Week 05 additions.
+- Progress: Added this Week 05 record to the development log.
+- Key learning: Keep prepared code, deployed code, and verified test results clear in project records.
+- Additional information: The issue, branch, and draft PR were created on November 3 for this retrospective, not during the original development session or before the November 1 assignment deadline. This PR changes documentation; later hosted source has not been verified as synchronized with the GitHub starter.
+
+### Wiki documentation check and update
+
+I updated the development log with the planned user-facing behavior for win percentage, the simpler start-time form, automatic detection fallbacks, and the broader image-card design. No separate Wiki page was updated. The starter README should not describe these as verified repository features until the corresponding source is synchronized and tested.
+
+### Pull request reviews
+
+The two required peer PR reviews and their screenshot/recording evidence are still outstanding in the available records. This documentation PR and work on my own bot do not satisfy that requirement. No peer review links, findings, or review learnings are claimed for this block.
+
+### Next steps at the end of this block
+
+- Test the revised Lock In form, detection fallbacks, and Edit Picks in Discord.
+- Check real record calculations and render profiles, rankings, and group views on Kerit.
+- Connect player-stat lookups to individual legs before claiming automatic grading or live result colors.
+- Synchronize the hosted source with GitHub and complete two peer PR reviews with evidence.
+
+### Source and validation notes
+
+Based on preserved original-chat excerpts captured while preparing Week 04. The new scope begins with the user's request for win percentage and hot/cold streaks after the first visual test. It continues through the request for a start-time-only form and shorter titles, the clarification that threshold grading was not active, and the All-Visual package for profiles, leaderboards, and groups. This avoids recounting the permission and startup fixes already covered in Week 04.
+
+The conversation reports syntax checks and sample renders for these packages but explicitly says the revised behavior had not been live-tested on Kerit. Sample win percentages, streaks, odds, and tail counts were illustrative, not user results. No live tests or application test suite were run while preparing this documentation. The four task estimates total 3 hours.
