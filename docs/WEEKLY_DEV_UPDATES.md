@@ -255,3 +255,65 @@ The two required peer PR reviews and their screenshot/recording evidence are sti
 Based on preserved original-chat excerpts captured while preparing Week 04. The new scope begins with the user's request for win percentage and hot/cold streaks after the first visual test. It continues through the request for a start-time-only form and shorter titles, the clarification that threshold grading was not active, and the All-Visual package for profiles, leaderboards, and groups. This avoids recounting the permission and startup fixes already covered in Week 04.
 
 The conversation reports syntax checks and sample renders for these packages but explicitly says the revised behavior had not been live-tested on Kerit. Sample win percentages, streaks, odds, and tail counts were illustrative, not user results. No live tests or application test suite were run while preparing this documentation. The four task estimates total 3 hours.
+
+---
+
+## AD371 - Week 06
+
+**Project:** ParlayTracker (approved for AD371 by the professor)
+
+**Total hours:** 3 hours
+
+**Reporting scope:** The next development block after Week 05, reconstructed from the original conversation. Task times are retrospective estimates, not a timer log; exact start and end times were not independently verified. This record and its GitHub tracking items were added on November 10, 2026.
+
+### Task breakdown (approximate)
+
+- Working on live ticket statuses and expanded leaderboards: 1 hour
+- Working on group competition and scoring: 0.75 hour
+- Improving screenshot checks and admin approval: 0.75 hour
+- Testing Lock In errors and incorrect pick counts: 0.5 hour
+
+### Progress summary
+
+I worked on showing whether tickets were upcoming, live, or finished. The NextGen test build attempted to match games and check supported player props. I also worked on adding win/loss records, hit percentage, streaks, time filters, and page navigation to the leaderboard. Full automatic grading was still limited, and the prepared changes needed more live testing.
+
+I worked on group rankings that keep each member's pick results separate from the combined group-ticket result. Pending picks were excluded from graded records. Manual reviewer grading was available in the prepared group update, but full automatic group verification was unfinished. The Gambly group-link integration also remained unverified.
+
+Testing exposed Lock In timeouts, an inaccessible ticket message, already-won screenshots being offered for locking, and a duplicate-mention error during admin self-approval. I worked through targeted fixes for those problems and a simpler approval flow. I also reported incorrect screenshot pick counts, including wager and cash-out text appearing as picks. A parser update was prepared to filter that text and check detected leg counts; this did not guarantee perfect OCR or repair older incorrect tickets automatically.
+
+### Assigned issue update
+
+- Issue: [#9 - AD371 Week 06: document ticket tracking and validation](https://github.com/ching202/ParlayTracker/issues/9)
+- Progress: Recorded the ticket lifecycle, leaderboard, group competition, screenshot validation, and initial admin approval work after Week 05.
+- Key learnings: Discord needs an early response before slow verification work. Group contributors and whole tickets need separate scoring. Screenshot text needs validation before it becomes an official ticket.
+- Additional information: The original chat includes the observed errors and prepared fixes. It does not confirm that every later live retry passed. This issue was created afterward to document that work.
+
+### Branch and pull request update
+
+- Original starter branch: [main](https://github.com/ching202/ParlayTracker/tree/main)
+- Documentation branch: [docs/ad371-week-06](https://github.com/ching202/ParlayTracker/tree/docs/ad371-week-06)
+- The Week 06 documentation draft PR is linked in issue #9. Its base is the Week 05 documentation branch, preserving all earlier entries and showing only the Week 06 additions.
+- Progress: Added this Week 06 record to the development log.
+- Key learning: Record observed failures separately from prepared fixes and confirmed live results.
+- Additional information: The issue, branch, and draft PR were created on November 10 for this retrospective, not during the original session or before the November 8 assignment deadline. This PR changes documentation; later hosted source has not been verified as synchronized with the GitHub starter.
+
+### Wiki documentation check and update
+
+I updated the development log with ticket statuses, expanded rankings, separate group scoring, screenshot eligibility checks, and the admin approval flow. No separate Wiki page was updated. These notes identify features that still needed live verification; the starter README should not claim they are verified repository features until the source is synchronized and tested.
+
+### Pull request reviews
+
+The two required peer PR reviews and their screenshot/recording evidence are still outstanding in the available records. This documentation PR and tests of my own bot do not satisfy that requirement. No peer review links, findings, or review learnings are claimed for this block.
+
+### Next steps at the end of this block
+
+- Retest Lock In, settled-screenshot rejection, and one-click admin approval in Discord.
+- Compare extracted pick counts with the original screenshots and check wager/cash-out filtering.
+- Verify live status updates and group scoring before claiming reliable automatic grading.
+- Synchronize hosted source with GitHub and complete two peer PR reviews with evidence.
+
+### Source and validation notes
+
+Based on the original Discord Parlay Leaderboard Bot conversation, recovered on November 10. This block begins after the All-Visual package covered in Week 05 and covers Gambly group-link attempts, the NextGen lifecycle build, expanded leaderboards, group competition, Lock In and screenshot failures, initial admin approval, and the first leg-extraction fixes. Later guided group menus and combined-stat work are reserved for a later update.
+
+Historical logs confirm bot startup, OCR processing, and the reported failures. The conversation describes prepared fixes, syntax checks, and sample renders, but not successful live retries for every fix. No live bot tests or application test suite were run while preparing this documentation. The four task estimates total 3 hours.
