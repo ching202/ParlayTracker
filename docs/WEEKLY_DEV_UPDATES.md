@@ -317,3 +317,66 @@ The two required peer PR reviews and their screenshot/recording evidence are sti
 Based on the original Discord Parlay Leaderboard Bot conversation, recovered on November 10. This block begins after the All-Visual package covered in Week 05 and covers Gambly group-link attempts, the NextGen lifecycle build, expanded leaderboards, group competition, Lock In and screenshot failures, initial admin approval, and the first leg-extraction fixes. Later guided group menus and combined-stat work are reserved for a later update.
 
 Historical logs confirm bot startup, OCR processing, and the reported failures. The conversation describes prepared fixes, syntax checks, and sample renders, but not successful live retries for every fix. No live bot tests or application test suite were run while preparing this documentation. The four task estimates total 3 hours.
+
+---
+
+## AD371 - Week 07
+
+**Project:** ParlayTracker (approved for AD371 by the professor)
+
+**Total hours:** 3 hours
+
+**Reporting scope:** The next development block after Week 06, reconstructed from preserved excerpts of the original conversation. Task times are retrospective estimates, not a timer log; exact start and end times were not independently verified. This record and its GitHub tracking items were added on November 17, 2026.
+
+### Task breakdown (approximate)
+
+- Improving group buttons, display names, and message formatting: 0.75 hour
+- Working on guided player-prop and moneyline menus: 1 hour
+- Adding combined-stat choices and manual stat entry: 0.75 hour
+- Reviewing group tracking and verification limits: 0.5 hour
+
+### Progress summary
+
+I continued improving group parlays after the Week 06 ticket and approval work. I reported that messages were showing literal newline text, Join Group and Add Picks were doing the same thing, and the group image displayed Discord IDs. The prepared fixes separated joining from submitting a pick, used display names, and cleaned up the formatting. Group setup required a name, a number of hours, and a maximum number of picks per person.
+
+I worked on connecting supported group props and moneyline picks to live verification. The prepared update let users confirm an uncertain matchup and date, and reviewers approve or deny an individual selection. One unresolved pick should stay pending while the others continue. The group submission deadline should not stop tracking after submissions close.
+
+I then worked on a guided Add Picks flow with player-prop or moneyline choices, sport and stat menus, Over/Under, and player/team details. Combined-stat choices and an Other - Enter Stat Manually option were added in the prepared packages. Supported combinations require every component statistic; missing data should stay pending. Unsupported custom stats and uncertain player or matchup matches require review. These updates still needed live Discord and ESPN testing, and automatic admin notifications and inline reviewer correction were not yet connected.
+
+### Assigned issue update
+
+- Issue: [#11 - AD371 Week 07: document guided group picks and verification](https://github.com/ching202/ParlayTracker/issues/11)
+- Progress: Recorded group usability fixes, independent pick verification, guided entry, combined stats, and manual stat entry following Week 06.
+- Key learnings: Joining and adding picks should be separate actions. Verification should happen per pick. Combined stats need all required components, and the bot should not guess when data is missing.
+- Additional information: The original chat includes user-reported problems and prepared updates, not proof that every change worked live. This issue was created afterward to document that work.
+- Sprint planning: No sprint-planning attendance or leadership/user-story meeting record was found in this source segment. Project feature discussions are not represented as a course sprint-planning meeting.
+
+### Branch and pull request update
+
+- Original starter branch: [main](https://github.com/ching202/ParlayTracker/tree/main)
+- Documentation branch: [docs/ad371-week-07](https://github.com/ching202/ParlayTracker/tree/docs/ad371-week-07)
+- The Week 07 documentation draft PR is linked in issue #11. Its base is the Week 06 documentation branch, preserving all earlier entries and showing only the Week 07 additions.
+- Progress: Added this Week 07 record to the development log.
+- Key learning: Keep prepared changes, observed problems, and verified results clear in the project record.
+- Additional information: The issue, branch, and draft PR were created on November 17 for this retrospective, not during the original session or before the November 15 assignment deadline. This PR changes documentation; later hosted source has not been verified as synchronized with the GitHub starter.
+
+### Wiki documentation check and update
+
+I updated the development log with the group setup fields, separate Join Group and Add Picks actions, guided selection menus, combined stats, manual stat entry, and verification limits. No separate Wiki page was updated. The starter README should not claim these as verified repository features until the corresponding source is synchronized and tested.
+
+### Pull request reviews
+
+The two required peer PR reviews and their screenshot/recording evidence are still outstanding in the available records. This documentation PR and tests of my own bot do not satisfy that requirement. No peer review links, findings, or review learnings are claimed for this block.
+
+### Next steps at the end of this block
+
+- Test group setup, participation buttons, display names, and formatting in Discord.
+- Test guided props, moneyline, combined stats, and unsupported manual entries with verified event data.
+- Confirm unresolved picks stay pending independently and finish reviewer notifications/correction controls.
+- Synchronize hosted source with GitHub, complete two peer PR reviews with evidence, and document course planning participation as applicable.
+
+### Source and validation notes
+
+Based on the original Discord Parlay Leaderboard Bot excerpts recovered on November 10 and reviewed on November 17. This block follows the Week 06 leg-extraction fix and covers the group newline and participation fixes, group live-verification work, Guided Group Picks, Combined Stats Update, and Manual Stat Option. Later schedule-refresh/caching discussions and subsequent changes are reserved for a later update.
+
+The chat reports syntax checks and basic parsing/calculation checks for prepared packages, while explicitly stating that live Discord/ESPN testing was still needed. Those historical reports were not rerun or independently verified while writing this documentation. No application test suite was run for this documentation-only update. The four task estimates total 3 hours.
