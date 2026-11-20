@@ -380,3 +380,65 @@ The two required peer PR reviews and their screenshot/recording evidence are sti
 Based on the original Discord Parlay Leaderboard Bot excerpts recovered on November 10 and reviewed on November 17. This block follows the Week 06 leg-extraction fix and covers the group newline and participation fixes, group live-verification work, Guided Group Picks, Combined Stats Update, and Manual Stat Option. Later schedule-refresh/caching discussions and subsequent changes are reserved for a later update.
 
 The chat reports syntax checks and basic parsing/calculation checks for prepared packages, while explicitly stating that live Discord/ESPN testing was still needed. Those historical reports were not rerun or independently verified while writing this documentation. No application test suite was run for this documentation-only update. The four task estimates total 3 hours.
+
+---
+
+## AD371 - Week 08
+
+**Project:** ParlayTracker (approved for AD371 by the professor)
+
+**Total hours:** 3 hours
+
+**Reporting scope:** The next development block after Week 07, reconstructed from preserved excerpts of the original conversation. Task times are retrospective estimates, not a timer log; exact start and end times were not independently verified. This record and its GitHub tracking items were added on November 20, 2026.
+
+### Task breakdown (approximate)
+
+- Reviewing matchup updates and schedule-refresh plans: 0.5 hour
+- Working on group stats, hot-streak cards, and Gambly requests: 1 hour
+- Working on daily and weekly admin test commands: 0.75 hour
+- Testing group-card formatting and reviewing results: 0.75 hour
+
+### Progress summary
+
+I reviewed how far ahead the bot searched for matchups and how often it refreshed information. We discussed a longer search window, schedule caching, and saving event IDs to avoid repeating the same search. These were proposed improvements; this block does not claim that the new refresh schedule was implemented.
+
+I worked on separate group wins, losses, and win percentage for profiles and rankings. I also worked on flame graphics for members with three consecutive graded individual wins, Gambly requests after individual ticket posting and group submission closure, and morning group-partner suggestions. The prepared recommendations used stored results and minimum sample sizes; they were historical participation suggestions, not verified predictions of future wins. Gambly replies still depended on whether another bot would respond.
+
+I worked on admin commands to preview daily recommendations and weekly reports without waiting for scheduled delivery. The original chat records returned demo images and a simulated ticket-stat change. Testing also found literal newline text and truncated descriptions on group cards. After a wrapping and formatting patch, the chat reports that the follow-up group image showed complete descriptions, display names, participation buttons, and correct pending counts. I confirmed through the search boxes that a selected pick still could not be updated or graded until ESPN verified it. The display tests did not prove real player-stat tracking or automatic grading.
+
+### Assigned issue update
+
+- Issue: [#13 - AD371 Week 08: document group stats and display testing](https://github.com/ching202/ParlayTracker/issues/13)
+- Progress: Recorded schedule planning, separate group records, flame cards, Gambly requests, admin previews, and the group-card formatting tests after Week 07.
+- Key learnings: Group and individual results need separate records. A successful demo image does not prove real data tracking works. Manual matchup confirmation is different from independent event and player verification.
+- Additional information: This issue was created afterward to document the original work. Gambly response handling, scheduled delivery, real player-stat updates, and grading still needed further verification in this block.
+
+### Branch and pull request update
+
+- Original starter branch: [main](https://github.com/ching202/ParlayTracker/tree/main)
+- Documentation branch: [docs/ad371-week-08](https://github.com/ching202/ParlayTracker/tree/docs/ad371-week-08)
+- The Week 08 documentation draft PR is linked in issue #13. Its base is the Week 07 documentation branch, preserving all earlier entries and showing only the Week 08 additions.
+- Progress: Added this Week 08 record to the development log.
+- Key learning: Record the difference between planned changes, prepared packages, simulated tests, and real integration results.
+- Additional information: The issue, branch, and draft PR were created on November 20 for this retrospective, not during the original development session. This PR changes documentation; later hosted source has not been verified as synchronized with the GitHub starter.
+
+### Wiki documentation check and update
+
+I updated the development log with the separate group records, hot-streak visuals, Gambly request flow, admin previews, group-card formatting, and remaining verification limits. No separate Wiki page was updated. The starter README should not claim these as verified repository features until the corresponding source is synchronized and tested.
+
+### Pull request reviews
+
+The two required peer PR reviews and their screenshot/recording evidence are still outstanding in the available records. This documentation PR and tests of my own bot do not satisfy that requirement. No peer review links, findings, or review learnings are claimed for this block.
+
+### Next steps at the end of this block
+
+- Verify the event, player, and statistic through ESPN before relying on live tracking or grading.
+- Test real Gambly replies and scheduled daily/weekly delivery independently from preview commands.
+- Check flame cards and separate group records with real stored results.
+- Synchronize hosted source with GitHub and complete two peer PR reviews with evidence.
+
+### Source and validation notes
+
+Based on the original Discord Parlay Leaderboard Bot excerpts recovered on November 10 and reviewed on November 20. This block follows the Week 07 Manual Stat Option and covers the schedule-refresh discussion, Group Stats and Partner Recommendations, Fire/Gambly work, admin daily/weekly commands, demo results, and group-card layout correction. It ends with the user confirming that the selected pick remained pending until ESPN verification. The later BOT(1).zip inspection, ESPN event-ID diagnostics, and grading tests are reserved for a later update.
+
+The source is preserved chat text, including historical descriptions of screenshots; the original screenshot files were not independently re-inspected for this update. The chat reports syntax checks, sample rendering, successful demo displays, and a follow-up layout test, but these do not establish end-to-end automatic tracking or grading. No live tests or application test suite were run while preparing this documentation. The four task estimates total 3 hours.
