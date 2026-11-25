@@ -442,3 +442,65 @@ The two required peer PR reviews and their screenshot/recording evidence are sti
 Based on the original Discord Parlay Leaderboard Bot excerpts recovered on November 10 and reviewed on November 20. This block follows the Week 07 Manual Stat Option and covers the schedule-refresh discussion, Group Stats and Partner Recommendations, Fire/Gambly work, admin daily/weekly commands, demo results, and group-card layout correction. It ends with the user confirming that the selected pick remained pending until ESPN verification. The later BOT(1).zip inspection, ESPN event-ID diagnostics, and grading tests are reserved for a later update.
 
 The source is preserved chat text, including historical descriptions of screenshots; the original screenshot files were not independently re-inspected for this update. The chat reports syntax checks, sample rendering, successful demo displays, and a follow-up layout test, but these do not establish end-to-end automatic tracking or grading. No live tests or application test suite were run while preparing this documentation. The four task estimates total 3 hours.
+
+---
+
+## AD371 - Week 09
+
+**Project:** ParlayTracker (approved for AD371 by the professor)
+
+**Total hours:** 3 hours
+
+**Reporting scope:** The next development block after Week 08, reconstructed from preserved excerpts of the original conversation. Task times are retrospective estimates, not a timer log; exact start and end times were not independently verified. This record and its GitHub tracking items were added on November 24, 2026.
+
+### Task breakdown (approximate)
+
+- Reviewing ESPN tracking and saving event IDs: 0.75 hour
+- Working on the /testespn matchup diagnostic: 0.75 hour
+- Adding the read-only /testgrading command: 1 hour
+- Checking win/loss results and remaining issues: 0.5 hour
+
+### Progress summary
+
+I continued working on ESPN verification after the Week 08 group-card tests. The original review of my uploaded BOT(1).zip found that group picks saved the confirmed matchup and date but did not retain the ESPN event ID. I worked on saving that ID so the tracking worker could reuse the confirmed game and reject conflicting IDs. The original review also reported that the uploaded database copy could not be read as SQLite, so the prepared patch was limited to Python files.
+
+I worked on the admin-only /testespn command to check a matchup without grading a pick. The chat records a successful diagnostic for the selected group pick: it returned an event ID and a Scheduled status. That confirmed the recorded event-matching test, while player statistics and automatic grading still required separate checks.
+
+I then worked on /testgrading, a read-only command that finds a player in a completed game's box score, reads a statistic, and calculates an outcome without changing tickets, points, or database rows. The original chat records two OVER tests using an actual value of 210: a target of 200 returned WIN, and a target of 250 returned LOSS. The response still showed literal newline characters, which remained a formatting issue. These diagnostic results did not prove that the background worker could update an existing Discord ticket or settle it automatically.
+
+### Assigned issue update
+
+- Issue: [#15 - AD371 Week 09: document ESPN diagnostics and grading tests](https://github.com/ching202/ParlayTracker/issues/15)
+- Progress: Recorded persistent event matching, /testespn, the read-only /testgrading command, and the two historical win/loss test results after Week 08.
+- Key learnings: Event matching, player-stat retrieval, grading calculations, and automatic updates are separate things to test. Saving a confirmed event ID avoids repeating the matchup search. Read-only diagnostics help check results without changing real records.
+- Additional information: This issue was created afterward to document the original work. The automatic background update and settlement workflow remained untested at the end of this block.
+
+### Branch and pull request update
+
+- Original starter branch: [main](https://github.com/ching202/ParlayTracker/tree/main)
+- Documentation branch: [docs/ad371-week-09](https://github.com/ching202/ParlayTracker/tree/docs/ad371-week-09)
+- The Week 09 documentation draft PR is linked in issue #15. Its base is the Week 08 documentation branch, preserving all earlier entries and showing only the Week 09 additions.
+- Progress: Added this Week 09 record to the development log.
+- Key learning: Keep diagnostic test results separate from claims about the full automatic workflow.
+- Additional information: The issue, branch, and draft PR were created on November 24 for this retrospective, not during the original development session. This PR changes documentation; later hosted source has not been verified as synchronized with the GitHub starter.
+
+### Wiki documentation check and update
+
+I updated the development log with saved event IDs, the /testespn and /testgrading commands, the recorded win/loss checks, and remaining formatting and live-update work. No separate Wiki page was updated. The starter README should not claim these as verified repository features until the corresponding source is synchronized and tested.
+
+### Pull request review evidence
+
+No new peer PR review links, findings, or screenshot/recording evidence were found in this source segment. This documentation PR and tests of my own bot do not count as peer reviews.
+
+### Next steps at the end of this block
+
+- Fix literal newline text in the grading diagnostic output.
+- Test the background worker updating an existing Discord message using real player data.
+- Verify automatic settlement before relying on points, tails, or leaderboard updates.
+- Synchronize hosted source with GitHub and keep review evidence with the project records.
+
+### Source and validation notes
+
+Based on the original Discord Parlay Leaderboard Bot excerpts recovered on November 10 and reviewed on November 24. This block begins with the BOT(1).zip review after Week 08, continues through the ESPN tracking/diagnostic patch and /testgrading work, and ends with the two reported grading outcomes. The later BOT(2).zip scoring audit and scoring-rule corrections are reserved for a later update.
+
+The source is preserved chat text, including historical descriptions of screenshots. Original screenshots, uploaded files, and ESPN data were not independently rechecked for this update. The chat reports syntax/ZIP checks and successful diagnostic outcomes, but does not establish automatic live updates or settlement. No live bot tests or application test suite were run while preparing this documentation. The four task estimates total 3 hours.
