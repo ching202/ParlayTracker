@@ -504,3 +504,65 @@ No new peer PR review links, findings, or screenshot/recording evidence were fou
 Based on the original Discord Parlay Leaderboard Bot excerpts recovered on November 10 and reviewed on November 24. This block begins with the BOT(1).zip review after Week 08, continues through the ESPN tracking/diagnostic patch and /testgrading work, and ends with the two reported grading outcomes. The later BOT(2).zip scoring audit and scoring-rule corrections are reserved for a later update.
 
 The source is preserved chat text, including historical descriptions of screenshots. Original screenshots, uploaded files, and ESPN data were not independently rechecked for this update. The chat reports syntax/ZIP checks and successful diagnostic outcomes, but does not establish automatic live updates or settlement. No live bot tests or application test suite were run while preparing this documentation. The four task estimates total 3 hours.
+
+---
+
+## AD371 - Week 10
+
+**Project:** ParlayTracker (approved for AD371 by the professor)
+
+**Total hours:** 3 hours
+
+**Reporting scope:** The next development block after Week 09, reconstructed from preserved excerpts of the original conversation. Task times are retrospective estimates, not a timer log; exact start and end times were not independently verified. This record and its GitHub tracking items were added on December 8, 2026.
+
+### Task breakdown (approximate)
+
+- Reviewing the scoring audit and confirming the point rules: 0.75 hour
+- Working on combined individual and group contribution points: 0.75 hour
+- Improving leaderboards and ticket status themes: 1 hour
+- Reviewing test commands and remaining limits: 0.5 hour
+
+### Progress summary
+
+I continued with scoring and leaderboard accuracy after the Week 09 grading diagnostics. The first audit patch incorrectly treated losing legs as zero points, so I clarified that each win should earn +1 and each loss should deduct 1. I also confirmed that the same rule applies to group contributions. Pending, void, and push results stay at zero, and weekly placement bonuses remain +3, +2, and +1.
+
+I worked on combining individual and group points consistently across /points, profiles, rankings, and weekly reports. Group points belong to the person who submitted the leg, even when the overall group ticket loses. Joining or tailing a group should not grant contributor points, and each graded leg should count only once. The prepared leaderboard update added a Prediction points category, clearer positive/negative scores, group contribution totals, and a weekly first-place highlight.
+
+I also worked on matching ticket themes for individual and group parlays. Pending/open cards keep the original blue/red design, locked cards use black and charcoal, winners use glowing green with flames, and losses use muted slate and rain effects. The final prepared package kept the corrected scoring rules. I reviewed the commands and steps needed to test the scoring, rankings, weekly preview, and status changes. Live Discord transitions and real totals still needed verification.
+
+### Assigned issue update
+
+- Issue: [#17 - AD371 Week 10: document scoring, leaderboards, and ticket themes](https://github.com/ching202/ParlayTracker/issues/17)
+- Progress: Recorded the scoring correction, group contributor rules, leaderboard/profile work, shared ticket themes, and the test plan after Week 09.
+- Key learnings: Every view needs consistent scoring rules. Contributor points and the whole group's result are different. Weekly rankings need reliable settlement dates, and repeated updates must not count a leg twice.
+- Additional information: This issue was created afterward to document the original work. Older group picks without settlement timestamps still used their group creation dates for weekly points, so historical weekly accuracy remained a limitation.
+
+### Branch and pull request update
+
+- Original starter branch: [main](https://github.com/ching202/ParlayTracker/tree/main)
+- Documentation branch: [docs/ad371-week-10](https://github.com/ching202/ParlayTracker/tree/docs/ad371-week-10)
+- The Week 10 documentation draft PR is linked in issue #17. Its base is the Week 09 documentation branch, preserving all earlier entries and showing only the Week 10 additions.
+- Progress: Added this Week 10 record to the development log.
+- Key learning: Keep the final agreed rules clear and distinguish prepared updates from confirmed live behavior.
+- Additional information: The issue, branch, and draft PR were created on December 8 for this retrospective, not during the original development session. This PR changes documentation; later hosted source has not been verified as synchronized with the GitHub starter.
+
+### Wiki documentation check and update
+
+I updated the development log with the corrected +1/-1 scoring rules, group contributor points, weekly bonuses, leaderboard changes, ticket themes, and testing limits. No separate Wiki page was updated. The starter README should not claim these as verified repository features until the corresponding source is synchronized and tested.
+
+### Pull request review evidence
+
+No new peer PR review links, findings, or screenshot/recording evidence were found in this source segment. This documentation PR and work on my own bot do not count as peer reviews.
+
+### Next steps at the end of this block
+
+- Run /testscoring, /points, /rankings category:Prediction points, and /testweekly demo:true post:false in Discord.
+- Test pending/open-to-locked transitions on individual and group cards; verify win/loss themes when results settle.
+- Check real contributor totals, duplicate prevention, and weekly settlement-date handling.
+- Synchronize hosted source with GitHub and keep review evidence with the project records.
+
+### Source and validation notes
+
+Based on the original Discord Parlay Leaderboard Bot excerpts recovered on November 10 and reviewed on December 8. This block begins with the BOT(2).zip scoring audit after Week 09, includes the user's correction to deduct points for individual and group losses, and continues through the Scoring and Leaderboard Update, Scoring and Ticket Themes package, and test-command plan. Later live test feedback and subsequent fixes are reserved for a later update.
+
+The chat reports Python syntax/compilation checks, leaderboard renders, eight sample theme images, and ZIP integrity checks for the prepared packages. These are historical reports, not tests rerun for this documentation task. Uploaded files, screenshots, and live totals were not independently rechecked. Live scoring and ticket transitions remained unverified in this segment. No application test suite was run while preparing this documentation. The four task estimates total 3 hours.
